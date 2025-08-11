@@ -28,7 +28,7 @@ function App() {
         {token && (
           <div className="user-menu">
             <span>{email}</span>
-            <button onClick={handleLogout}>Logout</button>
+            <button className="ghost" onClick={handleLogout}>Logout</button>
           </div>
         )}
       </header>

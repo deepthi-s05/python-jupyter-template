@@ -114,15 +114,15 @@ export default function Editor() {
   return (
     <div className="editor-layout">
       <div className="toolbar">
-        <div>
+        <div className="toolbar-left">
           <input
             placeholder="New section title"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
           />
-          <button onClick={handleAdd}>Add Section</button>
+          <button className="primary" onClick={handleAdd}>Add Section</button>
         </div>
-        <div>
+        <div className="toolbar-right">
           <button onClick={handleExport}>Export PDF</button>
           {saving && <span className="saving">Saving…</span>}
         </div>

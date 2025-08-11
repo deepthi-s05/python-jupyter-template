@@ -1,0 +1,156 @@
+/* Base styles */
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --muted: #374151;
+  --text: #e5e7eb;
+  --text-dim: #9ca3af;
+  --primary: #60a5fa;
+  --primary-600: #3b82f6;
+  --accent: #22d3ee;
+  --success: #34d399;
+  --danger: #ef4444;
+  --card: #0b1220;
+  --card-2: #0a101a;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #090f1a 60%);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+#root { height: 100%; }
+
+.container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.logo .badge {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #081226;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.actions { display: flex; gap: 10px; }
+.button {
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #0b1220;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.button.primary { background: linear-gradient(135deg, var(--primary-600), var(--accent)); border: none; color: #071121; font-weight: 600; }
+.button.success { background: linear-gradient(135deg, #22c55e, #16a34a); border: none; color: #03140b; font-weight: 600; }
+.button:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(0,0,0,0.25); }
+
+.panel {
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.sidebar h3 {
+  margin: 0 0 12px 0;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.template-item {
+  border: 1px dashed rgba(255,255,255,0.16);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: rgba(255,255,255,0.02);
+}
+.template-item .title { font-weight: 600; margin-bottom: 6px; }
+.template-item .desc { color: var(--text-dim); font-size: 13px; }
+
+.canvas {
+  min-height: 70vh;
+  background: radial-gradient(1200px 400px at 50% -50%, rgba(59,130,246,0.15), transparent),
+              linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.section-card {
+  background: rgba(11, 18, 32, 0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; margin-bottom: 10px;
+}
+.section-controls { display: flex; gap: 8px; }
+
+.input, textarea, input[type="text"] {
+  width: 100%;
+  background: #0c1426;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+textarea { min-height: 80px; resize: vertical; }
+
+.login-wrapper {
+  max-width: 420px; margin: 8vh auto; padding: 24px; border-radius: 16px;
+  background: linear-gradient(180deg, var(--card), #0b1426);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.login-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+.login-sub { color: var(--text-dim); margin-bottom: 14px; }
+.form-row { display: grid; gap: 8px; margin-bottom: 12px; }
+
+.helper { color: var(--text-dim); font-size: 12px; }
+.error { color: var(--danger); font-size: 13px; }
+
+/* Print styling for PDF export */
+@media print {
+  body { background: #fff; color: #000; }
+  .header, .sidebar, .actions { display: none !important; }
+  .canvas { border: none; background: #fff; }
+  .section-card { border: 1px solid #ccc; }
+}

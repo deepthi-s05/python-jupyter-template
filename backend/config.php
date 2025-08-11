@@ -1,10 +1,10 @@
 <?php
 
-$DB_HOST = getenv('DB_HOST') ?: 'mysql';
+$DB_HOST = getenv('DB_HOST') ?: '127.0.0.1';
 $DB_PORT = getenv('DB_PORT') ?: '3306';
 $DB_NAME = getenv('DB_NAME') ?: 'portfolio_builder';
-$DB_USER = getenv('DB_USER') ?: 'app';
-$DB_PASS = getenv('DB_PASS') ?: 'appsecret';
+$DB_USER = getenv('DB_USER') ?: 'root';
+$DB_PASS = getenv('DB_PASS') ?: '';
 
 function db(): PDO {
   static $pdo = null;

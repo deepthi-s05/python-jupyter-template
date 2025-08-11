@@ -67,3 +67,12 @@ The src folder contains a set of exercises related to Matplotlib. These exercise
 You do not have to be afraid of errors. Instead, feel free to make as many of them as possible in this codespace. You cannot go wrong, and if you do, you can always create a new, fresh codespace. The idea is for you to get familiar with the code and basics.
 
 If you feel you are stuck, feel free to ask for help.
+
+---
+
+## Performance and setup tips
+
+- Use the included devcontainer for fastest setup. The base image and pip flags are optimized for smaller image size and faster installs.
+- Dependencies are pinned in `requirements.txt` for reproducible, cache-friendly builds.
+- After container creation, a small matplotlib plot is rendered once to warm caches and font discovery so first plots are faster.
+- Large data files are excluded from the Docker build context via `.dockerignore`.

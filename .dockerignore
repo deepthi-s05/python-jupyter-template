@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter checkpoints
+.ipynb_checkpoints
+
+# VCS
+.git
+.gitignore
+
+# Node
+node_modules
+
+# Python envs
+.venv
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data & outputs
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Cache
+*.cache
+.cache/
+
+# Devcontainer build artifacts
+.devcontainer/.venv

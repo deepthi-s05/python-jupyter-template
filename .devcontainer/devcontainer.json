@@ -5,12 +5,9 @@
 	"forwardPorts": [8000],
 	"build": {
 		"dockerfile": "Dockerfile",
-		"context": "..",
-		"args": {
-			"VARIANT": "3.10",
-			"NODE_VERSION": "none"
-		}
+		"context": ".."
 	},
+
 
 	"customizations": {
 		"vscode": {
@@ -37,10 +34,9 @@
 		}
 	},
 
-	"postCreateCommand": "pip3 install --user -r requirements.txt",
+	"postCreateCommand": "echo 'Dependencies preinstalled in image'; python - <<'PY'\nprint('Devcontainer ready')\nPY\n",
 
 	"remoteUser": "vscode",
-	"features": {
-		"azure-cli": "latest"
-	}
+	"features": {}
+
 }

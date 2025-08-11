@@ -1,7 +1,15 @@
-# Simple PHP dev server for the backend
-FROM php:8.2-cli-alpine
+# PHP backend with PDO MySQL
+FROM php:8.2-cli
+
+# Install PDO MySQL extension
+RUN docker-php-ext-install pdo pdo_mysql
+
 WORKDIR /var/www
-COPY public /var/www/html
-# storage mounted as volume by compose
+
+# Copy backend source
+COPY . /var/www
+
 EXPOSE 8000
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "/var/www/html"]
+
+# Serve the public directory with the built-in server
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "/var/www/public"]

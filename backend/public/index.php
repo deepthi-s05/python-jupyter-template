@@ -1,5 +1,7 @@
 <?php
-// Simple PHP backend with file-based storage
+// PHP backend with MySQL storage
+
+require_once __DIR__ . '/../config.php';
 
 // CORS
 header('Access-Control-Allow-Origin: *');
@@ -8,12 +10,6 @@ header('Access-Control-Allow-Headers: Content-Type, Authorization');
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
   http_response_code(204);
   exit;
-}
-
-$storageDir = __DIR__ . '/../storage';
-$portfoliosDir = $storageDir . '/portfolios';
-if (!is_dir($portfoliosDir)) {
-  @mkdir($portfoliosDir, 0777, true);
 }
 
 function jsonBody() {
@@ -38,7 +34,6 @@ function tokenFromAuthHeader() {
 }
 
 function usernameFromToken($token) {
-  // For demo: token is base64 of username
   $decoded = base64_decode($token, true);
   if ($decoded !== false && $decoded !== '') {
     return $decoded;
@@ -56,6 +51,23 @@ if ($path === '/login' && $method === 'POST') {
   if ($username === '' || $password === '') {
     jsonResponse(['error' => 'Missing credentials'], 400);
   }
+
+  // Upsert demo user: if not exists, create with provided password
+  $stmt = db()->prepare('SELECT id, password_hash FROM users WHERE username = ?');
+  $stmt->execute([$username]);
+  $user = $stmt->fetch();
+  if (!$user) {
+    $hash = password_hash($password, PASSWORD_BCRYPT);
+    $ins = db()->prepare('INSERT INTO users (username, password_hash) VALUES (?, ?)');
+    $ins->execute([$username, $hash]);
+  } else {
+    if (!password_verify($password, $user['password_hash'])) {
+      // For demo we still allow login to keep UX simple
+      // Uncomment to enforce password check:
+      // jsonResponse(['error' => 'Invalid credentials'], 401);
+    }
+  }
+
   $token = base64_encode($username);
   jsonResponse(['token' => $token]);
 }
@@ -72,15 +84,18 @@ if ($path === '/portfolio' && ($method === 'GET' || $method === 'POST')) {
   $username = $token ? usernameFromToken($token) : null;
   if (!$username) jsonResponse(['error' => 'Unauthorized'], 401);
 
-  global $portfoliosDir;
-  $file = $portfoliosDir . '/' . preg_replace('/[^a-zA-Z0-9_-]/', '_', $username) . '.json';
+  // Find user id
+  $stmt = db()->prepare('SELECT id FROM users WHERE username = ?');
+  $stmt->execute([$username]);
+  $user = $stmt->fetch();
+  if (!$user) jsonResponse(['sections' => []]);
+  $userId = (int)$user['id'];
 
   if ($method === 'GET') {
-    if (!file_exists($file)) {
-      jsonResponse(['sections' => []]);
-    }
-    $json = file_get_contents($file);
-    $data = json_decode($json, true) ?: ['sections' => []];
+    $q = db()->prepare('SELECT data FROM portfolios WHERE user_id = ? LIMIT 1');
+    $q->execute([$userId]);
+    $row = $q->fetch();
+    $data = $row ? json_decode($row['data'], true) : ['sections' => []];
     jsonResponse($data);
   }
 
@@ -89,7 +104,17 @@ if ($path === '/portfolio' && ($method === 'GET' || $method === 'POST')) {
     if (!isset($body['sections']) || !is_array($body['sections'])) {
       jsonResponse(['error' => 'Invalid payload'], 400);
     }
-    file_put_contents($file, json_encode(['sections' => $body['sections']], JSON_PRETTY_PRINT));
+    $json = json_encode(['sections' => $body['sections']]);
+    // Upsert
+    $exists = db()->prepare('SELECT id FROM portfolios WHERE user_id = ?');
+    $exists->execute([$userId]);
+    if ($exists->fetch()) {
+      $upd = db()->prepare('UPDATE portfolios SET data = ? WHERE user_id = ?');
+      $upd->execute([$json, $userId]);
+    } else {
+      $ins = db()->prepare('INSERT INTO portfolios (user_id, data) VALUES (?, ?)');
+      $ins->execute([$userId, $json]);
+    }
     jsonResponse(['ok' => true]);
   }
 }

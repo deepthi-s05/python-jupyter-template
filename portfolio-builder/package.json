@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-builder",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "php -S 0.0.0.0:8000 -t backend/public",
+    "dev": "concurrently -k -n CLIENT,SERVER -c blue,green \"npm:dev:client\" \"npm:dev:server\"",
+    "build": "cd client && npm run build",
+    "start": "php -S 0.0.0.0:8000 -t backend/public"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
